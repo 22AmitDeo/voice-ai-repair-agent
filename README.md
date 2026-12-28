@@ -89,13 +89,14 @@ The `schedule` table has `UNIQUE (technician_id, visit_date, slot)`. Checking fo
 
 ## LangSmith traces
 
-Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env`, then run:
+| Trace | What it shows |
+|---|---|
+| [Successful call](https://aws.smith.langchain.com/public/61dfe9cd-5c3b-450b-984f-89141dd09c68/r) | V01 presses a wrong key, then confirms. All three agents run, and the FAQ lookup answers a question. |
+| [Failed call](https://aws.smith.langchain.com/public/5b3ebc16-b7c6-4d68-8aa2-4e2952d814d6/r) | V05 with the model made to time out. The `extract_reply` step fails, and the call ends with a human handoff. |
 
-```bash
-python -m repair_agent trace
-```
+The failed call is marked successful at the top level because the graph recovers from the error. Open `extract_reply` to see the failure itself.
 
-This records two calls. `call V01` succeeds. In `call V05` the model is made to time out: the `extract_reply` step shows the error, and the graph recovers by sending the case to a human. Traces contain what the customer said, so real calls would need masking first.
+To record your own, set the LangSmith values in `.env` and run `python -m repair_agent trace`. Traces contain what the customer said, so real calls would need masking first.
 
 ## Fine-tuning data
 
