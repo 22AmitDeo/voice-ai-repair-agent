@@ -1,0 +1,23 @@
+{
+  "V01": {"case": 1, "title": "Presses 7",
+          "menu": ["7", "1"],
+          "replies": ["The washing machine is not draining. Is there a visit charge?", "Near City Mall", "Yes, that works"]},
+  "V02": {"case": 2, "title": "Does not answer",
+          "menu": [null, null], "replies": []},
+  "V03": {"case": 3, "title": "Presses 1, then says \"Actually, I will not be home\"",
+          "menu": ["1"], "replies": ["Actually, I will not be home", "I don't know yet"]},
+  "V04": {"case": 4, "title": "Says \"Come sometime after lunch, maybe\"",
+          "menu": ["3"], "replies": ["AC is not cooling", "Opposite Metro Pillar 42", "Come sometime after lunch, maybe", "Not sure, let's see"]},
+  "V05": {"case": 5, "title": "Asks for a slot that is already full",
+          "menu": ["3"], "replies": ["Dishwasher leaves plates dirty", "Behind St. Mary's School", "Between 2 and 4 pm please", "Okay, 4 to 6 pm then"]},
+  "V06": {"case": 6, "title": "Reports a burning smell from the appliance",
+          "menu": ["1"], "replies": ["There is a burning smell coming from the microwave"]},
+  "V07": {"case": 7, "title": "Asks \"How much will the repair cost?\"",
+          "menu": ["1"], "replies": ["The TV screen has lines on it", "How much will the repair cost?", "Next to HDFC Bank", "Yes, same time is fine"]},
+  "V08": {"case": 8, "title": "Says \"Do not call me again\"",
+          "menu": ["Do not call me again"], "replies": []},
+  "V09": {"case": null, "title": "Cancels",
+          "menu": ["2"], "replies": []},
+  "V10": {"case": null, "title": "Reschedules in Hindi, everything in one sentence",
+          "menu": ["3"], "replies": ["फ्रिज ठंडा नहीं कर रहा है, एसबीआई बैंक के पास, सुबह 11 बजे के बाद आइए"]}
+}
