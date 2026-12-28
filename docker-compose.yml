@@ -1,0 +1,30 @@
+# Non-default host ports so this never clashes with a Postgres or MongoDB
+# that is already running on the machine.
+name: voice-ai-repair-agent
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: repair
+      POSTGRES_PASSWORD: repair
+      POSTGRES_DB: repair
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data", "./db:/queries:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repair"]
+      interval: 2s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:57017:27017"]
+    volumes: ["mongodata:/data/db", "./db:/queries:ro"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping: 1}).ok"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  mongodata:
