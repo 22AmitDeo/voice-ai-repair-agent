@@ -4,6 +4,20 @@ An agent system for a home appliance repair service. It calls the ten customers 
 
 Calls are simulated in text. All data is made up.
 
+## Submission
+
+| Asked for | Where |
+|---|---|
+| Setup steps | [Run it](#run-it) |
+| 3 minute demo video | [docs/demo.mp4](docs/demo.mp4), a replay of saved output from the Gemini run with computer-generated narration |
+| Two LangSmith traces | [LangSmith traces](#langsmith-traces) |
+| Flow diagram | [How it works](#how-it-works) |
+| Integration design page | [docs/integration-design.md](docs/integration-design.md) |
+| Results for the 8 test cases | [Summary](#test-cases), [offline run](docs/demo-output.md), [Gemini run](docs/demo-output-gemini.md) |
+| JSONL samples | [data/training_examples.jsonl](data/training_examples.jsonl) |
+
+## Code map
+
 | Part of the brief | Where |
 |---|---|
 | Calling, detail and decision agents | [calling.py](repair_agent/calling.py), [detail.py](repair_agent/detail.py), [decision.py](repair_agent/decision.py) |
