@@ -1,0 +1,25 @@
+{
+  "technicians": [
+    {"id": "T1", "name": "Arjun"},
+    {"id": "T2", "name": "Bilal"},
+    {"id": "T3", "name": "Chitra"}
+  ],
+  "visits": [
+    {"id": "V01", "customer": "Asha Verma",     "appliance": "washing machine", "technician": "T1", "slot": "09-11"},
+    {"id": "V02", "customer": "Rohan Mehta",    "appliance": "refrigerator",    "technician": "T2", "slot": "09-11"},
+    {"id": "V03", "customer": "Neha Kapoor",    "appliance": "microwave",       "technician": "T3", "slot": "09-11"},
+    {"id": "V04", "customer": "Imran Sheikh",   "appliance": "air conditioner", "technician": "T1", "slot": "11-13"},
+    {"id": "V05", "customer": "Divya Nair",     "appliance": "dishwasher",      "technician": "T2", "slot": "11-13"},
+    {"id": "V06", "customer": "Karan Malhotra", "appliance": "microwave",       "technician": "T1", "slot": "14-16"},
+    {"id": "V07", "customer": "Pooja Iyer",     "appliance": "television",      "technician": "T2", "slot": "14-16"},
+    {"id": "V08", "customer": "Suresh Rao",     "appliance": "water purifier",  "technician": "T3", "slot": "14-16"},
+    {"id": "V09", "customer": "Meena Joshi",    "appliance": "geyser",          "technician": "T1", "slot": "16-18"},
+    {"id": "V10", "customer": "Vikas Yadav",    "appliance": "refrigerator",    "technician": "T2", "slot": "16-18"}
+  ],
+  "waiting_list": [
+    {"id": "W01", "customer": "Farah Khan",    "appliance": "washing machine", "problem": "drum does not spin",         "available_slots": ["11-13"]},
+    {"id": "W02", "customer": "Gopal Das",     "appliance": "geyser",          "problem": "sparks from the plug",       "available_slots": ["09-11", "16-18"]},
+    {"id": "W03", "customer": "Lata Menon",    "appliance": "air conditioner", "problem": "water leaking indoors",      "available_slots": ["16-18"]},
+    {"id": "W04", "customer": "Harpreet Gill", "appliance": "chimney",         "problem": "fan is noisy",               "available_slots": ["14-16"]}
+  ]
+}
