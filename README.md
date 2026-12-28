@@ -31,7 +31,7 @@ pytest
 
 `demo`, `play` and `trace` recreate the tables in the configured database each time, so point them only at a database made for this project.
 
-**Using a real model.** Without a key the project runs offline: keyword rules stand in for the model, which keeps the demo and tests free and repeatable. They only understand simple phrasings. For real language understanding, copy `.env.example` to `.env` and set `LLM_MODEL` and the provider's key. The default suggestion is `anthropic:claude-opus-5-6`; any LangChain provider with JSON schema output should work once its package is installed.
+**Using a real model.** Without a key the project runs offline: keyword rules stand in for the model, which keeps the demo and tests free and repeatable. They only understand simple phrasings. For real language understanding, copy `.env.example` to `.env` and set `LLM_MODEL` and the provider's key. The full demo has been run on `google_genai:gemini-3.5-flash-lite`, which has a free tier; see [docs/demo-output-gemini.md](docs/demo-output-gemini.md). Claude is also installed (`anthropic:claude-opus-5-6`), and other LangChain providers with JSON schema output should work once their package is added.
 
 ## How it works
 

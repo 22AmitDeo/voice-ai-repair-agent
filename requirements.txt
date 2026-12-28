@@ -1,6 +1,7 @@
 langgraph>=1.0
 langchain>=1.0
 langchain-anthropic>=1.0
+langchain-google-genai>=4.0
 langsmith>=0.4
 rank-bm25>=0.2.2
 psycopg[binary]>=3.2
