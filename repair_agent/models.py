@@ -19,7 +19,8 @@ class CustomerReply(BaseModel):
     appliance_problem: str | None = Field(description="The fault, in short English. Null if not mentioned.")
     landmark: str | None = Field(description="Address landmark, in English. Null if not mentioned.")
     preferred_slots: list[Slot] = Field(
-        description="Every slot that fits what they said: one if they were specific, several if vague, else empty."
+        description="One slot if they named a clock time, even as 'after 11'. Several only if vague, such as"
+                    " 'afternoon'. Empty if no time was mentioned."
     )
     accepts_proposed_slot: bool = Field(description="True only if they agree to the slot we proposed.")
     other_day: bool = Field(description="True if they want a day other than tomorrow.")

@@ -14,6 +14,7 @@ Customers speak Hindi, English or a mix of both. Speech may be transcribed imper
 Visits are tomorrow in one of four slots: 09-11, 11-13, 14-16, 16-18.
 - Record only what the customer said in this reply. Leave out anything you would have to guess.
 - "After lunch" fits 14-16 and 16-18, so return both. "3 pm" fits only 14-16.
+- "After" a clock time means the slot that starts then: "after 11 am" is 11-13, "after 4" is 16-18.
 - Agreeing with the proposed slot sets accepts_proposed_slot. Naming a time sets preferred_slots.
 - Asking to come at a certain time is a preference, not a question."""
 
