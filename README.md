@@ -4,29 +4,14 @@ An agent system for a home appliance repair service. It calls the ten customers 
 
 Calls are simulated in text. All data is made up.
 
-## Submission
+[![Two simulated calls. One customer will not be home and another gives an unclear time, so both go to a person.](docs/calls.png)](docs/demo.mp4)
 
-| Asked for | Where |
-|---|---|
-| Setup steps | [Run it](#run-it) |
-| 3 minute demo video | [docs/demo.mp4](docs/demo.mp4), a replay of saved output from the Gemini run with computer-generated narration |
-| Two LangSmith traces | [LangSmith traces](#langsmith-traces) |
-| Flow diagram | [How it works](#how-it-works) |
-| Integration design page | [docs/integration-design.md](docs/integration-design.md) |
-| Results for the 8 test cases | [Summary](#test-cases), [offline run](docs/demo-output.md), [Gemini run](docs/demo-output-gemini.md) |
-| JSONL samples | [data/training_examples.jsonl](data/training_examples.jsonl) |
+[Watch the 3 minute demo](docs/demo.mp4), a replay of saved output from a run on Gemini, with computer-generated narration.
 
-## Code map
-
-| Part of the brief | Where |
-|---|---|
-| Calling, detail and decision agents | [calling.py](repair_agent/calling.py), [detail.py](repair_agent/detail.py), [decision.py](repair_agent/decision.py) |
-| LangGraph graph | [graph.py](repair_agent/graph.py) |
-| LangChain prompts and structured output | [llm.py](repair_agent/llm.py), [models.py](repair_agent/models.py) |
-| RAG over the FAQ and price list | [rag.py](repair_agent/rag.py), [data/knowledge](data/knowledge) |
-| Integration design | [docs/integration-design.md](docs/integration-design.md) |
-| Results of every test case, SQL and MongoDB output | [docs/demo-output.md](docs/demo-output.md) |
-| Fine-tuning examples | [data/training_examples.jsonl](data/training_examples.jsonl) |
+- **Three agents in one LangGraph graph** make the call, collect the details and decide what happens next.
+- **The model reads, rules decide.** Every decision is repeatable and comes with a one-line reason.
+- **Two calls can't take the same slot.** A database constraint prevents it, and a test runs that race.
+- **It understands Hindi and Hinglish replies** when a real model is connected.
 
 ## Run it
 
@@ -70,6 +55,17 @@ One graph run is one call. After all calls, the decision agent fills free slots 
 - **Decisions are rules, not a model.** The model only turns speech into JSON. Rules then decide, so the same call always gives the same result and every choice has a one-line reason.
 - **Safety does not depend on the model.** Burning smells, sparks and "do not call me" are also caught by keyword rules, even if the model is down.
 - **The FAQ lookup can say "I don't know".** An answer must come from the retrieved text. Otherwise the customer is told so and a person follows up. Search is BM25 (keyword ranking), which is enough for eleven short entries and needs no embedding service.
+
+## Code map
+
+| Part | Where |
+|---|---|
+| Calling, detail and decision agents | [calling.py](repair_agent/calling.py), [detail.py](repair_agent/detail.py), [decision.py](repair_agent/decision.py) |
+| LangGraph graph | [graph.py](repair_agent/graph.py) |
+| LangChain prompts and structured output | [llm.py](repair_agent/llm.py), [models.py](repair_agent/models.py) |
+| RAG over the FAQ and price list | [rag.py](repair_agent/rag.py), [data/knowledge](data/knowledge) |
+| Connecting it to a real booking platform | [docs/integration-design.md](docs/integration-design.md) |
+| Full output of all ten calls | [offline run](docs/demo-output.md), [Gemini run](docs/demo-output-gemini.md) |
 
 ## Test cases
 
@@ -122,3 +118,7 @@ To record your own, set the LangSmith values in `.env` and run `python -m repair
 - Any technician can take any job. Skills and travel time are not considered.
 - Waiting-list customers are booked into times they already said they are home, without a new call.
 - Only tomorrow is scheduled. Requests for another day go to a human.
+
+## Licence
+
+[MIT](LICENSE)

@@ -1,4 +1,4 @@
-"""The eight cases from the brief, plus the variations most likely to go wrong."""
+"""The eight main cases, plus the variations most likely to go wrong."""
 
 import pytest
 from langchain_core.runnables import RunnableLambda
